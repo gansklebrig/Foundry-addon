@@ -98,3 +98,8 @@
 #imres-party .imres-sun { font-size: 16px; color: #6b6250; }
 #imres-party .imres-sun.active { color: #ffd666; text-shadow: 0 0 6px rgba(255, 214, 102, 0.9); }
 #imres-party .imres-pconc img { width: 20px; height: 20px; border: 1px solid #d4a017; border-radius: 4px; object-fit: cover; display: block; }
+
+/* Item-Text einklappen */
+.imres-hidetext { flex: none; margin-left: 6px; padding: 2px 4px; opacity: 0.45; cursor: pointer; font-size: 12px; }
+.imres-hidetext:hover { opacity: 1; }
+.imres-hidetext.active { opacity: 1; color: #b8860b; }

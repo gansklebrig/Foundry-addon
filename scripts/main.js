@@ -2,6 +2,7 @@ import { MOD, initSocket } from "./util.js";
 import { registerInspirationSettings, initInspiration } from "./inspiration.js";
 import { registerConcentrationSettings, initConcentration } from "./concentration.js";
 import { registerPartySettings, initParty } from "./party.js";
+import { registerHideTextSettings, initHideText } from "./hidetext.js";
 import { registerFormationSettings, initFormation, saveFormation, placeFormation } from "./formation.js";
 
 Hooks.once("init", () => {
@@ -9,6 +10,7 @@ Hooks.once("init", () => {
   registerConcentrationSettings();
   registerPartySettings();
   registerFormationSettings();
+  registerHideTextSettings();
   // Für Makros: game.modules.get("imres-toolkit").api.placeFormation()
   game.modules.get(MOD).api = { saveFormation, placeFormation };
 });
@@ -19,3 +21,4 @@ initInspiration();
 initConcentration();
 initParty();
 initFormation();
+initHideText();

@@ -136,6 +136,7 @@ function makeButton(cls, html, onClick) {
 function onRenderMessage(message, html) {
   try {
     if (message.getFlag(MOD, "rerolled") || message.getFlag(MOD, "used") || message.getFlag(MOD, "bardic")) return;
+    if (html.querySelector(".imres-inspiration")) return;
     const roll = getD20Roll(message);
     if (!roll) return;
     if (rollType(message) === "initiative") return;
@@ -311,7 +312,8 @@ async function onUseHeldBardic(event, message) {
 }
 
 export function initInspiration() {
-  Hooks.on("renderChatMessageHTML", onRenderMessage);
+  // dnd5e (ab 6.x) ersetzt den Nachrichteninhalt erst nach dem normalen Render-Hook; der System-Hook kommt danach
+  Hooks.on("dnd5e.renderChatMessage", onRenderMessage);
 
   // Knöpfe ein-/ausblenden, sobald sich die Inspiration eines Charakters ändert
   Hooks.on("updateActor", (actor, changes) => {
