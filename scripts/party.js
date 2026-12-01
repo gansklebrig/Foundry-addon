@@ -98,8 +98,8 @@ export function renderParty() {
     panel.id = "imres-party";
     document.body.append(panel);
   }
-  panel.style.left = `${state.left}px`;
-  panel.style.top = `${state.top}px`;
+  panel.style.left = `${Math.max(0, Math.min(window.innerWidth - 80, state.left))}px`;
+  panel.style.top = `${Math.max(0, Math.min(window.innerHeight - 40, state.top))}px`;
   panel.classList.toggle("collapsed", !!state.collapsed);
   panel.replaceChildren();
 
@@ -174,7 +174,7 @@ export function renderParty() {
 
 export function initParty() {
   const debounced = foundry.utils.debounce(renderParty, 100);
-  Hooks.once("ready", renderParty);
+  Hooks.once("ready", () => { renderParty(); window.addEventListener("resize", debounced); });
   for (const hook of [
     "updateActor", "createActiveEffect", "updateActiveEffect", "deleteActiveEffect",
     "updateUser", "updateSetting", "createActor", "deleteActor"

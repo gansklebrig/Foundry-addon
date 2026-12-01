@@ -88,9 +88,12 @@ function showTip(html, header) {
   if (title) tip.querySelector("h4").textContent = title;
   tip.hidden = false;
   const rect = html.getBoundingClientRect();
-  const width = Math.min(380, Math.max(220, rect.left - 24));
+  const spaceLeft = rect.left - 24;
+  const spaceRight = window.innerWidth - rect.right - 24;
+  const onLeft = spaceLeft >= 220 || spaceLeft >= spaceRight;
+  const width = Math.min(380, Math.max(180, onLeft ? spaceLeft : spaceRight));
   tip.style.width = `${width}px`;
-  tip.style.left = `${Math.max(8, rect.left - width - 12)}px`;
+  tip.style.left = `${Math.max(8, onLeft ? rect.left - width - 12 : rect.right + 12)}px`;
   const height = tip.getBoundingClientRect().height || 200;
   tip.style.top = `${Math.max(8, Math.min(window.innerHeight - height - 8, rect.top))}px`;
 }
@@ -103,7 +106,8 @@ export function refreshCompact() {
   for (const log of document.querySelectorAll(".chat-log")) {
     const items = [...log.querySelectorAll("[data-message-id]")].filter(el => el.parentElement?.closest("[data-message-id]") == null);
     items.forEach((el, i) => {
-      const old = keep > 0 && i < items.length - keep;
+      const open = !!el.querySelector(".imres-inspiration:not([hidden])"); // hier kann noch gehandelt werden
+      const old = keep > 0 && i < items.length - keep && !open;
       el.classList.toggle("imres-compact", old);
       if (!old) el.classList.remove("imres-expanded");
     });
@@ -167,6 +171,9 @@ function scheduleCompact() {
 export function initChatLook() {
   Hooks.on("dnd5e.renderChatMessage", onRender);
   Hooks.once("ready", () => { applyBodyClasses(); scheduleCompact(); });
-  Hooks.on("deleteChatMessage", scheduleCompact);
+  Hooks.on("deleteChatMessage", () => { hideTip(); scheduleCompact(); });
+  Hooks.on("updateActor", scheduleCompact);
+  window.addEventListener("wheel", hideTip, { passive: true });
+  window.addEventListener("blur", hideTip);
   Hooks.on("renderChatLog", scheduleCompact);
 }

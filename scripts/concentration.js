@@ -1,4 +1,5 @@
 import { MOD, esc, concentrationEffects, spellName, confirmEndConcentration } from "./util.js";
+import { hasInspirationOption } from "./inspiration.js";
 
 export function registerConcentrationSettings() {
   game.settings.register(MOD, "concentrationBar", {
@@ -23,14 +24,40 @@ function onRollConcentration(rolls, data) {
     const raw = roll?.options?.target;
     if (!actor || !roll || raw == null || !Number.isFinite(Number(raw))) return;
     if (roll.total >= Number(raw)) return;
-    const spells = concentrationEffects(actor).map(spellName);
-    if (!spells.length) return;
-    actor.endConcentration().then(() => ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: `<p><i class="fa-solid fa-ban"></i> <strong>${esc(actor.name)}</strong> verliert die Konzentration auf <strong>${esc(spells.join(", "))}</strong> (Wurf ${roll.total} gegen SG ${raw}).</p>`
-    }));
+    if (!concentrationEffects(actor).length) return;
+    if (hasInspirationOption(actor)) {
+      // Der Wurf lässt sich noch retten – erst nach genutzter Inspiration entscheiden
+      ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        content: `<p><i class="fa-solid fa-hourglass-half"></i> Konzentrationswurf von <strong>${esc(actor.name)}</strong> misslungen (${roll.total} gegen SG ${raw}). Die Konzentration bleibt vorerst bestehen, weil noch Inspiration eingesetzt werden kann. Ohne Inspiration bitte selbst beenden (Icon über der Makroleiste).</p>`
+      });
+      return;
+    }
+    breakConcentration(actor, roll.total, Number(raw));
   } catch (err) {
     console.error(`${MOD} | Konzentration automatisch beenden`, err);
+  }
+}
+
+function breakConcentration(actor, total, target) {
+  const spells = concentrationEffects(actor).map(spellName);
+  if (!spells.length) return;
+  actor.endConcentration().then(() => ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p><i class="fa-solid fa-ban"></i> <strong>${esc(actor.name)}</strong> verliert die Konzentration auf <strong>${esc(spells.join(", "))}</strong> (Wurf ${total} gegen SG ${target}).</p>`
+  })).catch(err => console.error(`${MOD} | Konzentration beenden`, err));
+}
+
+/** Nach Neuwurf oder Barden-Würfel auf einen Konzentrationswurf: jetzt endgültig entscheiden */
+function onConcentrationResolved(actor, total, target) {
+  try {
+    if (!game.settings.get(MOD, "autoBreakConcentration")) return;
+    if (target == null || !Number.isFinite(Number(target))) return;
+    if (total >= Number(target)) return;
+    if (hasInspirationOption(actor)) return;
+    breakConcentration(actor, total, Number(target));
+  } catch (err) {
+    console.error(`${MOD} | Konzentration nach Inspiration`, err);
   }
 }
 
@@ -96,6 +123,7 @@ export function refreshBar() {
 
 export function initConcentration() {
   Hooks.on("dnd5e.rollConcentration", onRollConcentration);
+  Hooks.on(`${MOD}.concentrationResolved`, onConcentrationResolved);
   const debounced = foundry.utils.debounce(refreshBar, 100);
   Hooks.once("ready", () => {
     refreshBar();

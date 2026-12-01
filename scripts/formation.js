@@ -9,6 +9,10 @@ export function registerFormationSettings() {
 /** Markierte Tokens als Marschformation speichern (nur SL) */
 export async function saveFormation() {
   if (!game.user.isGM) return;
+  if (!canvas?.ready) {
+    ui.notifications.warn("Öffne zuerst eine Karte.");
+    return;
+  }
   const tokens = (canvas?.tokens?.controlled ?? []).filter(t => t.actor);
   if (!tokens.length) {
     ui.notifications.warn("Markiere zuerst die Tokens, die zur Formation gehören.");
@@ -58,15 +62,27 @@ async function placeAt(point) {
 }
 
 /** Gespeicherte Formation mit dem nächsten Klick auf die Karte platzieren (nur SL) */
+let armed = false;
+
 export function placeFormation() {
-  if (!game.user.isGM || !canvas?.ready) return;
+  if (!game.user.isGM) return;
+  if (!canvas?.ready || !canvas.scene) {
+    ui.notifications.warn("Öffne zuerst eine Karte, auf der die Formation stehen soll.");
+    return;
+  }
+  if (armed) {
+    ui.notifications.info("Platzieren ist schon aktiv – klicke auf die Karte (Rechtsklick bricht ab).");
+    return;
+  }
   const entries = game.settings.get(MOD, "formation")?.entries ?? [];
   if (!entries.length) {
     ui.notifications.warn("Es ist noch keine Formation gespeichert.");
     return;
   }
   ui.notifications.info("Klicke auf die Karte, wo die Formation stehen soll (Rechtsklick bricht ab).");
+  armed = true;
   canvas.stage.once("pointerdown", ev => {
+    armed = false;
     if (ev.button !== undefined && ev.button !== 0) {
       ui.notifications.info("Platzieren abgebrochen.");
       return;
@@ -82,6 +98,7 @@ export function placeFormation() {
 }
 
 export function initFormation() {
+  Hooks.on("canvasTearDown", () => { armed = false; });
   Hooks.on("getSceneControlButtons", controls => {
     if (!game.user.isGM) return;
     // Foundry v13+: Objekt; ältere Versionen: Array

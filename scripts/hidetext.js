@@ -21,18 +21,21 @@ function canSetForAll(item) {
 }
 
 function isHidden(item) {
-  if (item.getFlag?.(MOD, "hideText")) return true;
-  return !!(game.settings.get(MOD, "hiddenItems") ?? {})[item.uuid];
+  // Eigene Wahl (nur dieser Bildschirm) geht vor; sonst gilt, was der Besitzer für alle eingestellt hat
+  const local = (game.settings.get(MOD, "hiddenItems") ?? {})[item.uuid];
+  if (typeof local === "boolean") return local;
+  return !!item.getFlag?.(MOD, "hideText");
 }
 
 async function setHidden(item, hidden) {
+  const map = { ...(game.settings.get(MOD, "hiddenItems") ?? {}) };
   if (canSetForAll(item)) {
     if (hidden) await item.setFlag(MOD, "hideText", true);
     else await item.unsetFlag(MOD, "hideText");
+    delete map[item.uuid];
+  } else {
+    map[item.uuid] = !!hidden;
   }
-  const map = { ...(game.settings.get(MOD, "hiddenItems") ?? {}) };
-  if (hidden && !canSetForAll(item)) map[item.uuid] = true;
-  else delete map[item.uuid];
   await game.settings.set(MOD, "hiddenItems", map);
 }
 
@@ -59,7 +62,7 @@ function onRender(message, html) {
   try {
     if (!game.settings.get(MOD, "hideTextToggle")) return;
     const item = message.getAssociatedItem?.();
-    if (!item) return;
+    if (!item?.uuid) return;
     const header = html.querySelector(".card-header");
     if (!header || !html.querySelector(TARGETS)) return;
     if (html.querySelector(".imres-hidetext")) return;

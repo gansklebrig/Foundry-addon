@@ -142,8 +142,8 @@ export function renderPins() {
   }
   const state = getState();
   const left = state.left ?? Math.max(0, window.innerWidth - 620);
-  panel.style.left = `${left}px`;
-  panel.style.top = `${state.top}px`;
+  panel.style.left = `${Math.max(0, Math.min(window.innerWidth - 80, left))}px`;
+  panel.style.top = `${Math.max(0, Math.min(window.innerHeight - 40, state.top))}px`;
   panel.replaceChildren();
 
   const header = document.createElement("header");
@@ -176,7 +176,7 @@ export function renderPins() {
 export function initPins() {
   Hooks.on("dnd5e.renderChatMessage", onRenderMessage);
   const debounced = foundry.utils.debounce(renderPins, 100);
-  Hooks.once("ready", renderPins);
+  Hooks.once("ready", () => { renderPins(); window.addEventListener("resize", debounced); });
   Hooks.on("createChatMessage", () => debounced());
   Hooks.on("deleteChatMessage", () => debounced());
   Hooks.on("updateChatMessage", message => {

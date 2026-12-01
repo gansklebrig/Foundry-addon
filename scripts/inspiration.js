@@ -4,6 +4,13 @@ const BARD_RE = /bardic inspiration|bardische inspiration|barden-?inspiration/i;
 // Das Merkmal aus dem Regelwerk vergibt an den Empfänger den Effekt „Inspired“
 const HELD_RE = /^(inspired|inspiriert)$/i;
 const bardUsed = new Set();
+const busy = new Set(); // laufende Aktionen, gegen Doppelklicks (auch über zwei Darstellungen derselben Nachricht)
+
+/** Hat der Charakter noch eine Möglichkeit, einen misslungenen Wurf zu retten? */
+export function hasInspirationOption(actor) {
+  return !!actor?.system?.attributes?.inspiration || !!heldBardicEffect(actor);
+}
+
 
 export function registerInspirationSettings() {
   game.settings.register(MOD, "showOnUnknown", {
@@ -145,7 +152,8 @@ function onRenderMessage(message, html) {
     const actor = getActor(message);
     if (!actor) return;
 
-    const maxAge = (game.settings.get(MOD, "maxAgeMinutes") || 10) * 60000;
+    const minutes = Number(game.settings.get(MOD, "maxAgeMinutes"));
+    const maxAge = (minutes > 0 ? minutes : 10) * 60000;
     if (Date.now() - message.timestamp > maxAge) return;
 
     const outcome = getOutcome(message, roll);
@@ -202,6 +210,9 @@ async function onUseInspiration(event, message) {
     ui.notifications.warn(`${actor.name} hat keine Inspiration.`);
     return;
   }
+  const lock = `insp:${actor.uuid}`;
+  if (busy.has(lock)) return;
+  busy.add(lock);
   btn.disabled = true;
   try {
     await actor.update({ "system.attributes.inspiration": false });
@@ -213,6 +224,8 @@ async function onUseInspiration(event, message) {
     delete data.timestamp;
     data.author = game.user.id;
     data.rolls = [newRoll];
+    // Foundry speichert das alte Gesamtergebnis als Text; sonst stünde es zusätzlich über dem neuen Wurf
+    if (String(data.content ?? "").trim() === String(roll.total)) data.content = String(newRoll.total);
     data.sound = CONFIG.sounds.dice;
     data.flavor = `${message.flavor ?? ""} <span class="imres-tag"><i class="fa-solid fa-sun"></i> Inspiration – Neuwurf (vorher ${roll.total})</span>`;
     data.flags = data.flags ?? {};
@@ -221,10 +234,13 @@ async function onUseInspiration(event, message) {
 
     if (message.canUserModify(game.user, "update")) await message.setFlag(MOD, "used", true);
     btn.closest(".imres-inspiration")?.remove();
+    if (roll.options?.isConcentration) Hooks.callAll(`${MOD}.concentrationResolved`, actor, newRoll.total, getTarget(message, roll));
   } catch (err) {
     console.error(`${MOD} | Neuwurf`, err);
     ui.notifications.error("Neuwurf mit Inspiration ist fehlgeschlagen (Details in der Konsole, F12).");
     btn.disabled = false;
+  } finally {
+    busy.delete(lock);
   }
 }
 
@@ -240,6 +256,9 @@ async function onBardicInspiration(event, message, bard) {
     ui.notifications.warn(`${bard.name} hat keine Bardische Inspiration mehr übrig.`);
     return;
   }
+  const lock = `give:${bard.uuid}`;
+  if (busy.has(lock) || bardUsed.has(message.id)) return;
+  busy.add(lock);
   btn.disabled = true;
   try {
     const uses = item.system?.uses;
@@ -259,10 +278,13 @@ async function onBardicInspiration(event, message, bard) {
     });
     bardUsed.add(message.id);
     btn.closest(".imres-inspiration")?.remove();
+    if (roll.options?.isConcentration) Hooks.callAll(`${MOD}.concentrationResolved`, actor, total, target);
   } catch (err) {
     console.error(`${MOD} | Bardische Inspiration`, err);
     ui.notifications.error("Bardische Inspiration ist fehlgeschlagen (Details in der Konsole, F12).");
     btn.disabled = false;
+  } finally {
+    busy.delete(lock);
   }
 }
 
@@ -286,6 +308,9 @@ async function onUseHeldBardic(event, message) {
     btn.closest(".imres-inspiration")?.remove();
     return;
   }
+  const lock = `held:${actor.uuid}`;
+  if (busy.has(lock)) return;
+  busy.add(lock);
   btn.disabled = true;
   try {
     const formula = await heldBardicDie(effect);
@@ -304,10 +329,13 @@ async function onUseHeldBardic(event, message) {
       if (el.dataset.held === actor.uuid) el.remove();
     }
     btn.closest(".imres-inspiration")?.remove();
+    if (roll.options?.isConcentration) Hooks.callAll(`${MOD}.concentrationResolved`, actor, total, getTarget(message, roll));
   } catch (err) {
     console.error(`${MOD} | Bardische Inspiration nutzen`, err);
     ui.notifications.error("Bardische Inspiration ist fehlgeschlagen (Details in der Konsole, F12).");
     btn.disabled = false;
+  } finally {
+    busy.delete(lock);
   }
 }
 
