@@ -20,7 +20,7 @@ function stripHtml(html) {
   return (div.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
-function pinLabel(message) {
+export function pinLabel(message) {
   let text = "";
   try { text = message.getAssociatedItem?.()?.name ?? ""; } catch (err) { text = ""; }
   text ||= stripHtml(message.flavor) || stripHtml(message.content) || "Nachricht";
@@ -92,6 +92,7 @@ async function jumpTo(messageId) {
       ui.notifications.warn("Die Nachricht wurde im Chat nicht gefunden (vielleicht gelöscht).");
       return;
     }
+    el.classList.add("imres-expanded");
     el.scrollIntoView({ block: "center", behavior: "smooth" });
     el.classList.add("imres-flash");
     setTimeout(() => el.classList.remove("imres-flash"), 2500);

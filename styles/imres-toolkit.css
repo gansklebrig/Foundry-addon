@@ -121,3 +121,37 @@
 #imres-pins .imres-pinlink { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; cursor: pointer; }
 #imres-pins .imres-pinx { flex: none; color: #c9b98a; cursor: pointer; }
 #imres-pins .imres-pinx:hover { color: #fff; }
+
+/* Chat-Darstellung: Farbstreifen, Ergebnis-Rand, Einzeiler */
+body.imres-stripes .chat-message.imres-hasactor { box-shadow: inset 5px 0 0 var(--imres-actor); }
+body.imres-results .chat-message.imres-res-success { border-color: #4f8a2e !important; outline: 1px solid #4f8a2e; }
+body.imres-results .chat-message.imres-res-fail { border-color: #a32a1b !important; outline: 1px solid #a32a1b; }
+body.imres-results .chat-message.imres-res-crit { border-color: #d4a017 !important; outline: 2px solid #d4a017; }
+body.imres-stripes.imres-results .chat-message.imres-hasactor.imres-res-success,
+body.imres-stripes.imres-results .chat-message.imres-hasactor.imres-res-fail,
+body.imres-stripes.imres-results .chat-message.imres-hasactor.imres-res-crit { box-shadow: inset 5px 0 0 var(--imres-actor); }
+
+.imres-summary { display: none; }
+.chat-message.imres-compact:not(.imres-expanded) { cursor: pointer; padding-top: 2px; padding-bottom: 2px; min-height: 0; opacity: 0.9; }
+.chat-message.imres-compact:not(.imres-expanded) .message-content { display: none; }
+.chat-message.imres-compact:not(.imres-expanded) .message-header { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0; padding-left: 4px; font-size: 12px; line-height: 18px; }
+.chat-message.imres-compact:not(.imres-expanded) .message-header img,
+.chat-message.imres-compact:not(.imres-expanded) .message-header .avatar { width: 18px; height: 18px; flex: none; }
+.chat-message.imres-compact:not(.imres-expanded) .message-header .subtitle,
+.chat-message.imres-compact:not(.imres-expanded) .message-header .message-metadata time,
+.chat-message.imres-compact:not(.imres-expanded) .message-header .message-timestamp,
+.chat-message.imres-compact:not(.imres-expanded) .message-header .flavor-text,
+.chat-message.imres-compact:not(.imres-expanded) .flavor-text { display: none; }
+.chat-message.imres-compact:not(.imres-expanded) .imres-summary { display: block; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.85; }
+.chat-message.imres-compact:not(.imres-expanded):hover { opacity: 1; }
+
+#imres-tip {
+  position: fixed; z-index: 10000; max-height: 70vh; overflow: hidden;
+  padding: 8px 10px; border: 1px solid #d4a017; border-radius: 8px;
+  background: rgba(20, 16, 8, 0.95); color: #f5e6b8; font-size: 13px; line-height: 1.35;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7); pointer-events: none;
+}
+#imres-tip[hidden] { display: none; }
+#imres-tip h4 { margin: 0 0 4px; padding-bottom: 3px; border-bottom: 1px solid rgba(212, 160, 23, 0.5); color: #ffd666; font-weight: 600; }
+#imres-tip .imres-tipbody { display: block !important; max-height: none !important; }
+#imres-tip a { color: #ffd666; }

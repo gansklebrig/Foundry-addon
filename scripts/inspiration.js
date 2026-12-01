@@ -24,7 +24,7 @@ export function registerInspirationSettings() {
 }
 
 /* ------------------------------ Hilfen ------------------------------ */
-function getD20Roll(message) {
+export function getD20Roll(message) {
   const D20 = CONFIG.Dice.D20Roll;
   return message.rolls?.find(r => (D20 && r instanceof D20) || r.dice?.[0]?.faces === 20) ?? null;
 }
@@ -33,7 +33,7 @@ function rollType(message) {
   return message.flags?.dnd5e?.roll?.type ?? message.system?.type ?? message.type;
 }
 
-function isAttack(message) {
+export function isAttack(message) {
   return message.flags?.dnd5e?.roll?.type === "attack" || message.type === "attack";
 }
 
@@ -50,7 +50,7 @@ function getTarget(message, roll) {
 }
 
 /** "fail" | "success" | "unknown" */
-function getOutcome(message, roll) {
+export function getOutcome(message, roll) {
   if (isAttack(message)) {
     if (roll.isFumble) return "fail";
     if (roll.isCritical) return "success";
