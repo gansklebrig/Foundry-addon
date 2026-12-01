@@ -5,6 +5,12 @@ export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 
 /* Aktionen, die nur der Spielleiter ausführen darf (z. B. fremde Charaktere ändern) */
 const gmHandlers = {
+  async setPin({ messageId, pinned, by }) {
+    const message = game.messages.get(messageId);
+    if (!message) return;
+    if (pinned) await message.setFlag(MOD, "pinned", { by: String(by ?? "") });
+    else await message.unsetFlag(MOD, "pinned");
+  },
   async setInspiration({ actorUuid, value }) {
     const actor = await fromUuid(actorUuid);
     if (actor?.type === "character") await actor.update({ "system.attributes.inspiration": !!value });

@@ -103,3 +103,21 @@
 .imres-hidetext { flex: none; margin-left: 6px; padding: 2px 4px; opacity: 0.45; cursor: pointer; font-size: 12px; }
 .imres-hidetext:hover { opacity: 1; }
 .imres-hidetext.active { opacity: 1; color: #b8860b; }
+
+/* Markierte Nachrichten */
+.imres-pin { margin-right: 6px; opacity: 0.35; cursor: pointer; }
+.imres-pin:hover { opacity: 1; }
+.imres-pin.active { opacity: 1; color: #d4a017; }
+.imres-flash { outline: 3px solid #ffd666; outline-offset: -1px; box-shadow: 0 0 14px rgba(255, 214, 102, 0.9); transition: outline-color 0.3s; }
+#imres-pins {
+  position: fixed; z-index: 60; width: 250px; max-height: 40vh; overflow-y: auto;
+  border: 1px solid #d4a017; border-radius: 8px;
+  background: rgba(20, 16, 8, 0.88); color: #f5e6b8; font-size: 12px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+#imres-pins header { padding: 3px 6px; cursor: move; font-weight: 600; border-bottom: 1px solid rgba(212, 160, 23, 0.5); user-select: none; }
+#imres-pins .imres-pinrow { display: flex; align-items: center; gap: 6px; padding: 4px 6px; }
+#imres-pins .imres-pinrow:hover { background: rgba(212, 160, 23, 0.15); }
+#imres-pins .imres-pinlink { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; cursor: pointer; }
+#imres-pins .imres-pinx { flex: none; color: #c9b98a; cursor: pointer; }
+#imres-pins .imres-pinx:hover { color: #fff; }
