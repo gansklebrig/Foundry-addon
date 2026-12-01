@@ -7,23 +7,23 @@ const DESCRIPTION = ".card-header .details, .card-header .collapsible-content, .
 export function registerChatLookSettings() {
   const refresh = () => { applyBodyClasses(); refreshCompact(); };
   game.settings.register(MOD, "hoverText", {
-    name: "Item-Text beim Überfahren einblenden",
-    hint: "Ist der Text einer Item-Karte eingeklappt, erscheint er neben dem Chat, sobald du mit der Maus auf den Kartenkopf gehst.",
+    name: "Ausgeblendeten Text zeigen, wenn die Maus darauf liegt",
+    hint: "Liegt die Maus auf dem Kopf einer Karte mit ausgeblendetem Text, erscheint der Text daneben.",
     scope: "client", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "resultBorder", {
-    name: "Farbiger Rand nach Wurfergebnis",
-    hint: "Grün = geschafft/getroffen, Rot = misslungen/verfehlt, Gold = kritischer Treffer. Nur wenn ein Zielwert bekannt ist.",
+    name: "Farbiger Rand: Wurf geklappt oder nicht",
+    hint: "Grün = geschafft oder getroffen. Rot = misslungen oder verfehlt. Gold = kritischer Treffer.",
     scope: "client", config: true, type: Boolean, default: true, onChange: refresh
   });
   game.settings.register(MOD, "actorStripe", {
-    name: "Farbstreifen je Held/Gegner",
-    hint: "Jede Nachricht bekommt links einen Streifen in der Farbe dessen, der gehandelt hat. Helden haben die Farbe ihres Spielers, Gegner eine eigene feste Farbe.",
+    name: "Farbstreifen: Wer hat gehandelt?",
+    hint: "Jede Nachricht bekommt links einen farbigen Streifen. Jeder Held und jeder Gegner hat seine eigene Farbe.",
     scope: "client", config: true, type: Boolean, default: true, onChange: refresh
   });
   game.settings.register(MOD, "compactAfter", {
-    name: "Ältere Nachrichten verkleinern ab …",
-    hint: "So viele der neuesten Nachrichten bleiben groß; alles davor schrumpft auf eine Zeile (Klick klappt sie auf). 0 = nie verkleinern.",
+    name: "Wie viele neue Nachrichten bleiben groß?",
+    hint: "Ältere Nachrichten schrumpfen auf eine Zeile, damit der Chat kurz bleibt. Ein Klick klappt sie wieder auf. Empfohlen: 10. Mit 0 bleibt alles groß.",
     scope: "client", config: true, type: Number, default: 10, onChange: refresh
   });
 }

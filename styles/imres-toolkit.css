@@ -155,3 +155,21 @@ body.imres-stripes.imres-results .chat-message.imres-hasactor.imres-res-crit { b
 #imres-tip h4 { margin: 0 0 4px; padding-bottom: 3px; border-bottom: 1px solid rgba(212, 160, 23, 0.5); color: #ffd666; font-weight: 600; }
 #imres-tip .imres-tipbody { display: block !important; max-height: none !important; }
 #imres-tip a { color: #ffd666; }
+
+/* Einstellungsfenster */
+.imres-settings { max-height: 72vh; overflow-y: auto; padding: 4px 8px 8px; }
+.imres-settings .imres-set-intro { margin: 4px 0 8px; font-size: 12px; opacity: 0.85; }
+.imres-settings fieldset { margin: 0 0 10px; padding: 6px 10px; border: 1px solid #b8860b; border-radius: 6px; }
+.imres-settings legend { padding: 0 6px; font-weight: 600; color: #b8860b; }
+.imres-settings .imres-set-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid rgba(184, 134, 11, 0.25); }
+.imres-settings legend + .imres-set-row { border-top: 0; }
+.imres-settings .imres-set-row.locked { opacity: 0.6; }
+.imres-settings .imres-set-text { flex: 1; min-width: 0; }
+.imres-settings .imres-set-name { font-weight: 600; }
+.imres-settings .imres-set-hint { font-size: 12px; opacity: 0.8; line-height: 1.3; }
+.imres-settings .imres-set-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 8px; font-size: 10px; font-weight: 400; vertical-align: middle; }
+.imres-settings .imres-set-badge.world { background: #8a5a00; color: #fff; }
+.imres-settings .imres-set-badge.client { background: #4f6b2e; color: #fff; }
+.imres-settings input[type="checkbox"] { flex: none; width: 20px; height: 20px; }
+.imres-settings input[type="number"] { flex: none; width: 70px; text-align: center; }
+.imres-settings button { flex: none; width: auto; max-width: 45%; padding: 3px 10px; white-space: normal; line-height: 1.2; }

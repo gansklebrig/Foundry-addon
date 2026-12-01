@@ -3,14 +3,14 @@ import { hasInspirationOption } from "./inspiration.js";
 
 export function registerConcentrationSettings() {
   game.settings.register(MOD, "concentrationBar", {
-    name: "Konzentrations-Leiste anzeigen",
-    hint: "Zeigt über der Makroleiste ein Icon für jeden Zauber, auf den du dich konzentrierst. Klick beendet die Konzentration.",
+    name: "Konzentrations-Symbol anzeigen",
+    hint: "Zeigt unten in der Mitte ein Symbol, solange du dich auf einen Zauber konzentrierst. Ein Klick darauf beendet die Konzentration.",
     scope: "client", config: true, type: Boolean, default: true,
     onChange: () => refreshBar()
   });
   game.settings.register(MOD, "autoBreakConcentration", {
-    name: "Konzentration bei misslungenem Rettungswurf automatisch beenden",
-    hint: "Das System fordert nach Schaden bereits selbst zum Konzentrationswurf auf. Mit dieser Option endet die Konzentration bei einem Fehlschlag automatisch.",
+    name: "Konzentration endet von selbst, wenn der Wurf misslingt",
+    hint: "An: Misslingt der Konzentrationswurf nach Schaden, endet der Zauber automatisch. Aus: Ihr beendet ihn selbst.",
     scope: "world", config: true, type: Boolean, default: true
   });
 }

@@ -5,6 +5,7 @@ import { registerPartySettings, initParty } from "./party.js";
 import { registerHideTextSettings, initHideText } from "./hidetext.js";
 import { registerPinSettings, initPins } from "./pins.js";
 import { registerChatLookSettings, initChatLook } from "./chatlook.js";
+import { registerSettingsMenu } from "./settings-menu.js";
 import { registerFormationSettings, initFormation, saveFormation, placeFormation } from "./formation.js";
 
 Hooks.once("init", () => {
@@ -17,6 +18,7 @@ Hooks.once("init", () => {
   registerChatLookSettings();
   // Für Makros: game.modules.get("imres-toolkit").api.placeFormation()
   game.modules.get(MOD).api = { saveFormation, placeFormation };
+  try { registerSettingsMenu(); } catch (err) { console.error(`${MOD} | Einstellungsfenster`, err); }
 });
 
 Hooks.once("ready", initSocket);

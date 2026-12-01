@@ -14,18 +14,18 @@ export function hasInspirationOption(actor) {
 
 export function registerInspirationSettings() {
   game.settings.register(MOD, "showOnUnknown", {
-    name: "Inspiration auch ohne bekannten Zielwert anbieten",
-    hint: "Wenn bei einem Wurf kein SG/keine RK hinterlegt ist, kann Foundry nicht wissen, ob er misslungen ist. Aktiviert: Die Knöpfe erscheinen dann trotzdem (neutral). Deaktiviert: Nur bei sicher erkannten Fehlschlägen.",
+    name: "Knöpfe auch zeigen, wenn unklar ist, ob der Wurf geklappt hat",
+    hint: "Manchmal weiß Foundry nicht, ob ein Wurf gelungen ist – zum Beispiel, wenn beim Angriff kein Gegner angewählt war. An: Die Inspirations-Knöpfe erscheinen dann trotzdem. Aus: Sie erscheinen nur, wenn der Wurf sicher misslungen ist.",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "maxAgeMinutes", {
-    name: "Inspiration: Zeitfenster in Minuten",
-    hint: "Wie lange nach einem Wurf die Inspirations-Knöpfe noch angeboten werden.",
+    name: "Wie viele Minuten bleiben die Knöpfe am Wurf?",
+    hint: "Nach dieser Zeit verschwinden die Inspirations-Knöpfe an einem Wurf wieder. Empfohlen: 10.",
     scope: "world", config: true, type: Number, default: 10
   });
   game.settings.register(MOD, "bardicButton", {
-    name: "Bardische Inspiration an fremden Würfen anbieten",
-    hint: "Für Runden, die den Würfel nicht vorab als Effekt vergeben: Wer einen Charakter mit dem Merkmal „Bardische Inspiration“ besitzt, bekommt an Würfen der anderen einen Knopf, um direkt einen Inspirationswürfel beizusteuern.",
+    name: "Barde darf direkt am Wurf eines Mitspielers helfen",
+    hint: "An: Wer den Barden spielt, sieht an misslungenen Würfen der anderen einen Knopf und kann sofort einen Inspirationswürfel dazugeben. Aus: Der Barde vergibt seine Inspiration nur vorab über sein Merkmal.",
     scope: "world", config: true, type: Boolean, default: true
   });
 }

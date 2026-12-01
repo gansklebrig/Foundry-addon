@@ -2,8 +2,8 @@ import { MOD, gmDo } from "./util.js";
 
 export function registerPinSettings() {
   game.settings.register(MOD, "pins", {
-    name: "Chatnachrichten markieren",
-    hint: "Jeder kann Nachrichten im Chat mit der Stecknadel markieren. Markierte Nachrichten erscheinen bei allen in einem kleinen Fenster; ein Klick springt zur Nachricht.",
+    name: "Stecknadel zum Markieren von Nachrichten",
+    hint: "An: Jede Chatnachricht hat eine Stecknadel. Markierte Nachrichten sehen alle im Fenster „Markiert“; ein Klick dort springt zur Nachricht.",
     scope: "world", config: true, type: Boolean, default: true,
     onChange: () => renderPins()
   });

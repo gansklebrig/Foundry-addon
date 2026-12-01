@@ -11,6 +11,8 @@ Kleines Modul für Foundry VTT (v13/v14) mit dem D&D-5e-System (ab 5.0).
 - **Übersichtlicher Chat:** Item-Text als Einblendung beim Überfahren, farbiger Rand nach Wurfergebnis, ältere Nachrichten als farbige Einzeiler je Held/Gegner.
 - **Marschformation (Spielleiter):** Zwei Knöpfe in den Token-Werkzeugen: markierte Tokens als Formation speichern und mit einem Klick auf der Karte platzieren.
 
+Alle Schalter stehen unter „Einstellungen konfigurieren“ → Imres Toolkit → „Einstellungsfenster öffnen“.
+
 ## Installation
 
 In Foundry unter „Add-on-Module" → „Modul installieren" unten diese Manifest-URL einfügen:

@@ -2,8 +2,8 @@ import { MOD, esc, gmDo, concentrationEffects, spellName, confirmEndConcentratio
 
 export function registerPartySettings() {
   game.settings.register(MOD, "partyBar", {
-    name: "Gruppen-Leiste anzeigen",
-    hint: "Kleine, verschiebbare Übersicht aller Helden mit Trefferpunkten, Inspiration und Konzentration.",
+    name: "Fenster „Gruppe“ anzeigen",
+    hint: "Kleines Fenster mit allen Helden: Trefferpunkte, Inspiration (Sonne) und Konzentration. Es lässt sich verschieben und einklappen.",
     scope: "client", config: true, type: Boolean, default: true,
     onChange: () => renderParty()
   });

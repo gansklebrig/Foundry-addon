@@ -4,8 +4,8 @@ const TARGETS = ".card-header, .card-description, .description.collapsible";
 
 export function registerHideTextSettings() {
   game.settings.register(MOD, "hideTextToggle", {
-    name: "Item-Texte im Chat einzeln einklappbar machen",
-    hint: "Zeigt an jeder Item-Karte im Chat ein kleines Augen-Symbol. Damit lässt sich der Beschreibungstext dieses einen Items dauerhaft einklappen. Ein Klick auf den Kartenkopf klappt ihn jederzeit wieder auf.",
+    name: "Augen-Symbol an Item-Karten zeigen",
+    hint: "Mit dem Auge an einer Zauber- oder Waffen-Karte im Chat blendest du den langen Beschreibungstext für genau dieses eine Item dauerhaft aus.",
     scope: "world", config: true, type: Boolean, default: true
   });
   // Für Items, die man nicht bearbeiten darf: Auswahl nur für den eigenen Bildschirm
